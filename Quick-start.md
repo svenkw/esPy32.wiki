@@ -1,4 +1,4 @@
-### Quick start
+### Quick start and overview
 This page explains how to quickly set up an esPy32 server. It also gives an overview of the possible configuration options and default values.
 
 ### Getting started
