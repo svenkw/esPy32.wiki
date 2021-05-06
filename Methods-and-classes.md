@@ -20,3 +20,8 @@ After the last step, the server goes back to listening again.
 For every incoming connection, a method called `client_handler()` is dispatched in a thread. This client handler decides which more specialised handler should be dispatched, and sends the appropriate error message when there is a problem. It extracts the 'command' from the URL and saves it in `url_parsed[2`. Any queries are stored in `url_parsed[4]`. Then it simply checks if the extracted command is any of the predefined commands, and dispatches the correct handler. If the command is undefined, it sends a 404 page. Adding a custom handler can be done by simple adding a new if-statement before the final `else`. 
 ***
 #### Camera
+The Camera class is used to create objects that represent the ESP32 CAM modules. The server 'connects' to these objects, instead of directly to the actual modules. Each Camera object has its own image buffer and collection of _stream clients_. The stream clients are the threads of the clients receiving the image stream. The server can detect when a camera has no stream clients, and shut down the connection to the ESP module. 
+
+The main method of the Camera class is `request_stream()`. This method connects the esPy32 server to the ESP32 CAM module, and requests a video stream. It updates the image buffer until the stream connection is shut down by the server. 
+
+Camera objects are created automatically by the server when the Server object is created. The information for this is saved in the `cameras.json config file. More about this can be found on the quick start and overview page. 
