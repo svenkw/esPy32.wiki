@@ -3,7 +3,7 @@ This page contains more detailed information about the underlying classes in the
 
 ***
 #### Server
-This is the main class of the package. As mentioned in the [quickstart guide], in order to run the server, an object of this class should be made. Then its main method, `run()`, should be called. After this, the server should be fully operational.
+This is the main class of the package. As mentioned in the [quickstart guide](https://github.com/svenkw/esPy32/wiki/Quick-start), in order to run the server, an object of this class should be made. Then its main method, `run()`, should be called. After this, the server should be fully operational.
 
 The server class contains several other methods, called _handlers_. These are the methods that are called when te server has to execute certain tasks, like sending an image or a 404 page. Custom handlers should be added as new methods to the Server class. 
 
