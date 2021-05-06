@@ -4,6 +4,19 @@ This page explains how to quickly set up an esPy32 server. It also gives an over
 ### Getting started
 If you want to use the esPy32 server without having to look at the Python code, it is enough to simply run the `quickstart.py` file. This file takes care of everything (as long as all the necessary python packages are installed). 
 
+### Getting data
+The server can provide you with either image streams, or single images. The URLs for this are 
+
+`[SERVER IP]/stream?cam=[CAM NAME]`
+
+and 
+
+`[SERVER IP]/capture?cam=[CAM NAME]`.
+
+The first will send an mjpeg stream to the client, the second will send a single jpeg image. 
+
+Finally, by connecting using `[SERVER IP]/shutdown/imadmin`, you shut down the server. "imadmin" is the default password. It can be changed in the config files (see below).
+
 #### But what can I change?
 The `quickstart.py` file simply contains the following code:
 ```
@@ -31,3 +44,38 @@ Of course, both the config and static folder can be set to custom locations at t
 
 ### Config files
 As said above, the server is configured using two config files in a specific folder. These files are `server.json` and `cameras.json`. 
+
+
+***
+#### `server.json`
+The server config file contains three parameters: the server ip address, the server listening port, and a description. These are really self explanatory. The description is not used in the code, but can be used if managing multiple esPy32 servers on a single machine (although I don't know why you would want that). Below is an example of what the `server.json` could look like.
+```
+{    
+    "ip" : "localhost",
+    "port" : 6969, 
+    "description" : "Main server for managing stream connections to ESP32 CAM modules"
+}
+```
+
+***
+#### `cameras.json`
+The cameras config file defines the cameras that are managed by the esPy32 server. The file contains a schema for each camera. A `cameras.json` file for two cameras should look something like the code below:
+
+```
+{
+    "camera1" : {
+        "ip" : "1.2.3.4",
+        "stream_port" : 81,
+        "location" : "Garden",
+        "description" : "Camera located in the garden to look at birds when not at home. "
+    },
+    "camera2" : {
+        "ip" : "5.6.7.8",
+        "stream_port" : 81,
+        "location" : "Bathroom",
+        "description" : "This is a joke. Please do not use this server to put cameras in bathrooms (unless all parties are into that sort of thing)."
+    }
+}
+```
+
+The name of the schema defines how the camera can be reached. For example, the first camera stream can be accessed with the URL `[SERVER IP]/stream?cam=camera1`. The `ip` and `stream_port` field tell the server where to connect to the ESP32 CAM module. Note that this is different from the esPy32 server ip. The `location` and `description` fields are not used in the server code, but can for example be used to set up a webpage where you can easily switch between cameras with added descriptions.
